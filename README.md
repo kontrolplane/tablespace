@@ -172,7 +172,7 @@ earthly +dev && PGPASSWORD=postgres ./build/kontrolplane/tablespace --host local
 
 Seeding skips databases that already exist, so this can be rerun. The files under [seed/databases](./seed/databases) hold one database each. `psql` is used to load them when it is installed, the one in the container otherwise. The data is kept in the `volume` directory, or the one `PG_VOLUME_DIR` names; remove it after `docker compose down` to start from scratch.
 
-The tests start an embedded PostgreSQL, downloaded once to `~/.embedded-postgres-go`, so they do not need Docker:
+The tests start an embedded PostgreSQL, downloaded once to the `embedded-postgres` directory in the user cache directory, so they do not need Docker:
 
 ```bash
 go test ./...

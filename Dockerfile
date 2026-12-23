@@ -17,7 +17,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
     -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.date=${DATE}" \
     -o /out/tablespace .
 
-FROM alpine:3.24
+FROM alpine:3.25
 COPY --from=build /out/tablespace /usr/local/bin/tablespace
 RUN adduser -D -H -u 10001 tablespace
 USER tablespace
